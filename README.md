@@ -2,7 +2,8 @@
 
 A real-time collaborative whiteboard application built with **React, Node.js, Express, Socket.IO, and Firebase Authentication**. Multiple users can create or join shared rooms, collaborate on a live HTML5/Rough.js canvas, and communicate through instant room chat.
 
-> **Live Demo:** [white-board-collaboration.vercel.app]
+> **Live Demo:** [white-board-collaboration.vercel.app](https://vercel.app)
+
 
 ---
 
