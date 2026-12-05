@@ -15,7 +15,8 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./Firebase/Firebase";
 import io from "socket.io-client";
 
-const server = "http://localhost:5000";
+const server = process.env.REACT_APP_BACKEND_URL || "http://localhost:5000";
+
 const connectionOptions = {
 	"force new connection": true,
 	reconnectionAttempts: "Infinity",

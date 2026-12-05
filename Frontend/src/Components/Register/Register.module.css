@@ -1,95 +1,199 @@
-.main_container {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	height: 100vh;
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 20px;
+    background: #f7f8fa;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202638;
 }
 
-.container {
-	max-width: 400px;
-	width: 100%;
-	padding: 20px;
-	background-color: #fff;
-	border-radius: 8px;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-	transition: transform 0.3s ease-in-out;
+.wrapper {
+    width: 100%;
+    max-width: 420px;
 }
 
-.container:hover {
-	transform: scale(1.02);
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    color: #202638;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.5px;
 }
 
-h2 {
-	text-align: center;
-	color: #3498db;
+.brandMark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #6558d3;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card {
+    padding: 38px 36px 30px;
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(25, 35, 55, 0.045);
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #6558d3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.heading h1 {
+    margin: 0 0 10px;
+    color: #202638;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.heading p {
+    margin: 0;
+    color: #737b8c;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .form {
-	display: flex;
-	flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
 }
 
-label {
-	margin-bottom: 8px;
-	font-weight: bold;
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
-input {
-	padding: 10px;
-	margin-bottom: 16px;
-	border: 1px solid #ddd;
-	border-radius: 4px;
+.field label {
+    color: #343b4c;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-button {
-	background-color: #3498db;
-	color: #fff;
-	padding: 12px;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-	transition: background-color 0.3s ease;
+.field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dfe2e9;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #202638;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-button:hover {
-	background-color: #2980b9;
+.field input::placeholder {
+    color: #a5aab5;
 }
 
-p {
-	margin-top: 16px;
-	text-align: center;
-	color: #666;
+.field input:focus {
+    border-color: #6558d3;
+    box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.10);
 }
 
-.alert {
-	margin-top: 16px;
-	padding: 12px;
-	border-radius: 4px;
-	font-weight: bold;
-	animation: fadeIn 0.5s ease-in-out;
+.hint {
+    color: #9298a5;
+    font-size: 12px;
 }
 
-.success {
-	background-color: #27ae60;
-	color: #fff;
+.submitButton {
+    width: 100%;
+    margin-top: 3px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #6558d3;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submitButton:hover {
+    background: #5145bd;
+}
+
+.submitButton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 .error {
-	background-color: #c0392b;
-	color: #fff;
+    padding: 12px 14px;
+    border: 1px solid #f2d0d0;
+    border-radius: 7px;
+    background: #fff5f5;
+    color: #b33a3a;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
+.footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 26px;
+    color: #777f8e;
+    font-size: 13px;
 }
 
-@media (max-width: 600px) {
-	.container {
-		max-width: 80%;
-	}
+.footer a {
+    color: #6558d3;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.bottomNote {
+    margin-top: 24px;
+    color: #9a9fac;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 28px 16px;
+    }
+
+    .card {
+        padding: 30px 23px 25px;
+    }
+
+    .heading h1 {
+        font-size: 24px;
+    }
 }

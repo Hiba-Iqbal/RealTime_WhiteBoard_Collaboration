@@ -47,6 +47,17 @@ const WhiteBoard = ({ socket, user, users, setUsers }) => {
 		};
 	}, [socket]);
 
+	useEffect(() => {
+		const handleUsersUpdate = (updatedUsers) => {
+			setUsers(updatedUsers);
+		};
+
+		socket.on("allUsers", handleUsersUpdate);
+
+		return () => {
+			socket.off("allUsers", handleUsersUpdate);
+		};
+	}, [socket, setUsers]);
 	// Event Handlers
 	const handleToolChange = (tool) => setSelectedTool(tool);
 
@@ -90,70 +101,97 @@ const WhiteBoard = ({ socket, user, users, setUsers }) => {
 		setImage(null);
 	};
 
+
 	return (
 		<div className={styles.whiteBoardGrid}>
+			{/* Left side: Whiteboard */}
 			<div className={styles.whiteBoard}>
-				<div className={styles.header}>
-					<div className={styles.avatarContainer}>
-						{users.map((usr, index) => (
-							<div key={index} className={styles.avatar_title}>
-								{usr.host ? (
-									<>
-										<p>Host</p>
-										<Avatar size='40' round={true} name={usr.email} />
-									</>
-								) : (
-									<>
-										<p>Guest</p>
-										<Avatar size='40' round={true} name={usr.email} />
-									</>
-								)}
-							</div>
-						))}
-					</div>
+{/* 
+				<div className={styles.header}> */}
+					{/* <h1>White Board</h1> */}
 
-					<h1>White Board</h1>
+					<div className={styles.headerRight}>
+						<div className={styles.avatarContainer}>
+							{users.map((usr, index) => (
+								<div key={index} className={styles.avatar_title}>
+									{usr.host ? (
+										<>
+											<p>Host</p>
+											<Avatar size="40" round name={usr.email} />
+										</>
+									) : (
+										<>
+											<p>Guest</p>
+											<Avatar size="40" round name={usr.email} />
+										</>
+									)}
+								</div>
+							))}
+
+						</div>
+
+						<div>
+
+						<button
+							className={styles.leaveRoomButton}
+							onClick={() => {
+								socket.emit("leaveRoom", (response) => {
+									if (response?.success) {
+										socket.disconnect();
+										window.location.href = "/home";
+									}
+								});
+							}}
+							>
+							<span>Leave Room</span>
+						</button>
+							</div>
+					{/* </div> */}
 				</div>
+
 				{user && user.host ? (
 					<>
 						<div className={styles.toolbar}>
-							<div
-								className={`${styles.pencilContainer} ${styles.toolbarItem}`}>
+							<div className={`${styles.pencilContainer} ${styles.toolbarItem}`}>
 								<input
-									type='checkbox'
-									id='pencil'
+									type="checkbox"
+									id="pencil"
 									checked={selectedTool === "pencil"}
 									onChange={() => handleToolChange("pencil")}
 								/>
-								<label htmlFor='pencil'>Pencil</label>
+								<label htmlFor="pencil">Pencil</label>
 							</div>
+
 							<div>
 								<input
-									type='checkbox'
-									id='line'
+									type="checkbox"
+									id="line"
 									checked={selectedTool === "line"}
 									onChange={() => handleToolChange("line")}
 								/>
-								<label htmlFor='line'>Line</label>
+								<label htmlFor="line">Line</label>
 							</div>
+
 							<div>
 								<input
-									type='checkbox'
-									id='rectangle'
+									type="checkbox"
+									id="rectangle"
 									checked={selectedTool === "rectangle"}
 									onChange={() => handleToolChange("rectangle")}
 								/>
-								<label htmlFor='rectangle'>Rectangle</label>
+								<label htmlFor="rectangle">Rectangle</label>
 							</div>
+
 							<div>
 								<input
-									type='color'
-									id='color'
+									type="color"
+									id="color"
 									value={selectedColor}
 									onChange={(e) => handleColorChange(e.target.value)}
 								/>
-								<label htmlFor='color'>Color:</label>
+								<label htmlFor="color">Color:</label>
 							</div>
+
 							<button onClick={handleUndo}>Undo</button>
 							<button onClick={handleRedo} disabled={history.length < 1}>
 								Redo
@@ -194,17 +232,20 @@ const WhiteBoard = ({ socket, user, users, setUsers }) => {
 								disabled={true}
 							/>
 							{image && (
-								<img src={image} alt='Canvas' className={styles.canvasImage} />
+								<img src={image} alt="Canvas" className={styles.canvasImage} />
 							)}
 						</div>
 					</div>
 				)}
-				<div className={styles.chatModal}>
-					<Chat users={users} socket={socket} user={user} />
-				</div>
+			</div>
+
+			{/* Right side: Chat - outside whiteBoard */}
+			<div className={styles.chatModal}>
+				<Chat users={users} socket={socket} user={user} />
 			</div>
 		</div>
 	);
+
 };
 
 export default WhiteBoard;

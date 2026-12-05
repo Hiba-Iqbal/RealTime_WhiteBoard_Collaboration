@@ -78,8 +78,8 @@ const Canvas = ({
 						selectedTool === "pencil"
 							? [[offsetX, offsetY]]
 							: selectedTool === "line"
-							? [] // Initialize path for the line tool
-							: [], // Initialize path for the rectangle tool
+								? [] // Initialize path for the line tool
+								: [], // Initialize path for the rectangle tool
 					...(selectedTool === "line"
 						? { width: offsetX, height: offsetY }
 						: {}),
@@ -99,20 +99,20 @@ const Canvas = ({
 				prevElements.map((ele, index) =>
 					index === elements.length - 1
 						? {
-								...ele,
-								...(selectedTool === "pencil"
-									? { path: [...ele.path, [offsetX, offsetY]] }
-									: {}),
-								...(selectedTool === "line"
-									? { width: offsetX, height: offsetY }
-									: {}),
-								...(selectedTool === "rectangle"
-									? {
-											width: offsetX - ele.offsetX,
-											height: offsetY - ele.offsetY,
-									  }
-									: {}),
-						  }
+							...ele,
+							...(selectedTool === "pencil"
+								? { path: [...ele.path, [offsetX, offsetY]] }
+								: {}),
+							...(selectedTool === "line"
+								? { width: offsetX, height: offsetY }
+								: {}),
+							...(selectedTool === "rectangle"
+								? {
+									width: offsetX - ele.offsetX,
+									height: offsetY - ele.offsetY,
+								}
+								: {}),
+						}
 						: ele
 				)
 			);
@@ -124,23 +124,28 @@ const Canvas = ({
 	};
 
 	return (
-		<div className={styles.canvasContainer}>
-			{user.host ? (
-				<canvas
-					onMouseDown={handleMouseDown}
-					onMouseMove={handleMouseMove}
-					onMouseUp={handleMouseUp}
-					ref={canvaRef}
-					className={styles.canvas}
-					width='800'
-					height='600'></canvas>
-			) : (
-				<canvas
-					ref={canvaRef}
-					className={styles.canvas}
-					width='800'
-					height='600'></canvas>
-			)}
+		<div className={styles.canvasWorkspace}>
+			<div className={styles.canvasContainer}>
+				{user.host ? (
+					<canvas
+						onMouseDown={handleMouseDown}
+						onMouseMove={handleMouseMove}
+						onMouseUp={handleMouseUp}
+						onMouseLeave={handleMouseUp}
+						ref={canvaRef}
+						className={styles.canvas}
+						width="800"
+						height="600"
+					/>
+				) : (
+					<canvas
+						ref={canvaRef}
+						className={styles.canvas}
+						width="800"
+						height="600"
+					/>
+				)}
+			</div>
 		</div>
 	);
 };
