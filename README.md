@@ -1,56 +1,151 @@
-**Realtime Board Sharing App Backend**
-This is the backend for a MERN stack realtime board sharing app. It utilizes Socket.io for real-time communication. The server is built with Express and Node.js.
-**User Management**
-The users.js file contains functions to manage users.
+# Real-Time Collaborative Whiteboard
 
-**addUser**
-Add a user to the list with the specified information.
+A real-time collaborative whiteboard application built with **React, Node.js, Express, Socket.IO, and Firebase Authentication**. Multiple users can create or join shared rooms, collaborate on a live HTML5/Rough.js canvas, and communicate through instant room chat.
 
-const users = require("./utils/users");
 
-// Example usage:
-const addedUsers = users.addUser({
-  email: "user@example.com",
-  userId: "uniqueUserId",
-  roomId: "room123",
-  host: true,
-  guest: false,
-  socketId: "socket123",
-});
+---
 
-**removeUser**
-Remove a user from the list based on their socket ID.
+## Key Features
 
-const removedUser = users.removeUser("socket123");
+### Authentication & Room Management
+* **Secure Authentication:** User registration, login, and session persistence powered by Firebase Authentication (Email & Password).
+* **Role-Based Rooms:** Create a room with a unique Room ID as a **Host** or join an existing session as a **Guest**.
+* **Live Presence Tracking:** Real-time participant list with user avatars, host/guest badges, and automatic cleanup on disconnect.
 
-**getUser**
-Get a user from the list based on their socket ID.
+### Real-Time Whiteboard & Chat
+* **Interactive Drawing Tools:** Pencil, Line, and Rectangle tools powered by HTML5 Canvas and Rough.js.
+* **Canvas Controls:** Color picker, Undo/Redo history stack, and instant Clear Canvas broadcast for the room host.
+* **Live Room Chat:** Real-time messaging with sender identification, timestamps, and auto-scroll to the latest message.
 
-const user = users.getUser("socket123");
+---
 
-**getUsersInRoom**
-Get all users in a specific room.
+## Tech Stack
 
-const usersInRoom = users.getUsersInRoom("room123");
-Socket.io Integration
-The server.js file sets up the Express server and integrates Socket.io for real-time communication.
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React.js, React Router DOM, CSS Modules, HTML5 Canvas API, Rough.js, Socket.IO Client, React Avatar, React Modal |
+| **Backend** | Node.js, Express.js, Socket.IO |
+| **Authentication** | Firebase Authentication |
 
-**UserJoined** Event
-When a user joins, the UserJoined event is triggered, and the user is added to the list of users. The server then emits events to inform other users in the room about the new user and any existing drawings.
+---
 
-**drawing** Event
-The drawing event is triggered when a user draws on the canvas. The server broadcasts the drawing to all users in the same room.
+## System Architecture
 
-**clearCanvas** Event
-The clearCanvas event is triggered to clear the canvas for all connected clients.
+The application follows an event-driven client-server architecture. Firebase handles user identity, while the Node.js/Express server manages in-memory room state and relays canvas strokes and chat messages bidirectionally over WebSockets.
 
-**message** Event
-The message event allows users to send messages. The server broadcasts the message to all users in the room.
+```text
+                 Realtime Whiteboard App
+                           |
+              +------------+------------+
 
-**disconnect** Event
-When a user disconnects, the server removes them from the user list and broadcasts a message to inform other users.
+              |                         |
+          Frontend                   Backend
+           React.js                Node.js + Express
 
-**How to Run**
-Install dependencies: npm install
-Start the server: npm run dev
-The server will run on http://localhost:5000. Adjust the port in the server.listen function if needed.
+              |                         |
+       Firebase Auth              Socket.IO Server
+
+              |                         |
+       +------+------+          +-------+--------+
+
+       |             |          |       |        |
+    Whiteboard     Chat       Rooms   Drawing   Messages
+
+       |             |          |       |        |
+       +-------------+----------+-------+--------+
+                    Real-Time
+                  Collaboration
+```
+
+### Socket.IO Events Reference
+
+| Event | Direction | Description |
+| :--- | :--- | :--- |
+| `UserJoined` | Client -> Server | Registers a user into a specific `roomId` as host or guest. |
+| `UserIsJoined` | Server -> Client | Confirms room entry and sends current participant state. |
+| `allUsers` | Server -> Room | Broadcasts the updated participant list to all room members. |
+| `drawing` | Client -> Server | Sends canvas stroke/shape data from the active drawer. |
+| `drawingResponse` | Server -> Room | Broadcasts drawing updates to other connected clients in real time. |
+| `clearCanvas` | Bidirectional | Clears the shared whiteboard across all clients in the room. |
+| `message` | Client -> Server | Submits a new chat message to the room. |
+| `messageResponse` | Server -> Room | Delivers chat messages with sender info to room participants. |
+| `leaveRoom` | Client -> Server | Handles intentional room exit and updates active users. |
+| `disconnect` | System | Cleans up user state when a client closes or loses connection. |
+
+---
+
+## Project Structure
+
+```text
+RealTime_WhiteBoard_Collaboration/
+├── Frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── Components/
+│   │   │   ├── Canva/
+│   │   │   ├── Chat/
+│   │   │   ├── CreateRoomModal/
+│   │   │   ├── JoinRoomModal/
+│   │   │   ├── Login/
+│   │   │   └── Register/
+│   │   ├── Pages/
+│   │   │   ├── Home/
+│   │   │   ├── LandingPage/
+│   │   │   └── WhiteBoard/
+│   │   ├── Firebase/
+│   │   ├── App.js
+│   │   └── index.js
+│   └── package.json
+├── Backend/
+│   ├── utils/
+│   │   └── users.js
+│   ├── server.js
+│   └── package.json
+└── README.md
+```
+
+---
+
+## Getting Started (Local Setup)
+
+### Prerequisites
+* Node.js (v16+ recommended) and npm
+* A Firebase project with **Email/Password Authentication** enabled
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Hiba-Iqbal/RealTime_WhiteBoard_Collaboration.git
+cd RealTime_WhiteBoard_Collaboration
+```
+
+### 2. Start the Backend Server
+```bash
+cd Backend
+npm install
+node server.js
+```
+The backend server will start on `http://localhost:5000`.
+
+### 3. Configure & Start the Frontend
+Open a second terminal:
+```bash
+cd Frontend
+npm install --legacy-peer-deps
+```
+Ensure your Firebase config is set in `Frontend/src/Firebase/Firebase.js`, and optionally create a `.env` file in `Frontend/`:
+```env
+REACT_APP_BACKEND_URL=http://localhost:5000
+```
+Start the React app:
+```bash
+npm start
+```
+The application will open at `http://localhost:3000`.
+
+---
+
+## Future Improvements
+* Persist whiteboard snapshots and chat history using PostgreSQL or MongoDB.
+* Add multi-user simultaneous drawing permissions toggled by the host.
+* Export whiteboard canvas as PNG/PDF.
+* Mobile touch-screen drawing support.
